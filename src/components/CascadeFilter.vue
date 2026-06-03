@@ -1,6 +1,6 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
-import { ArrowDown } from '@element-plus/icons-vue';
+import { CaretBottom } from '@element-plus/icons-vue';
 import { venueTree as defaultData } from '../data/venues.js';
 
 const props = defineProps({
@@ -176,7 +176,6 @@ function removeItem(node) {
               v-for="node in visibleItems"
               :key="node.value"
               size="small"
-              type="info"
               effect="light"
               closable
               class="cascade-filter__chip"
@@ -192,8 +191,7 @@ function removeItem(node) {
             >
               <el-tag
                 size="small"
-                type="info"
-                effect="dark"
+                effect="light"
                 class="cascade-filter__more"
                 @click.stop
               >
@@ -202,14 +200,13 @@ function removeItem(node) {
             </el-tooltip>
           </template>
         </div>
-        <el-icon class="cascade-filter__caret"><ArrowDown /></el-icon>
+        <el-icon class="cascade-filter__caret"><CaretBottom /></el-icon>
 
         <div ref="measureRowRef" class="cascade-filter__measure" aria-hidden="true">
           <el-tag
             v-for="node in displayItems"
             :key="'m-' + node.value"
             size="small"
-            type="info"
             effect="light"
             closable
             class="cascade-filter__chip measure-chip"
@@ -270,21 +267,38 @@ function removeItem(node) {
   min-width: 0;
 }
 .cascade-filter__placeholder {
-  color: #a8abb2;
+  color: #606266;
   font-size: 14px;
 }
-.cascade-filter__chip {
+.cascade-filter__chip,
+.cascade-filter__more {
   flex: none;
+  background: #eef0ff;
+  border-color: #eef0ff;
+  color: #4f5bd5;
+  font-weight: 500;
+  border-radius: 4px;
+}
+.cascade-filter__chip {
   max-width: 200px;
 }
 .cascade-filter__more {
-  flex: none;
   cursor: pointer;
 }
+.cascade-filter__chip :deep(.el-tag__close),
+.cascade-filter__more :deep(.el-tag__close) {
+  color: #4f5bd5;
+}
+.cascade-filter__chip :deep(.el-tag__close:hover),
+.cascade-filter__more :deep(.el-tag__close:hover) {
+  background: #4f5bd5;
+  color: #fff;
+}
 .cascade-filter__caret {
-  color: #a8abb2;
+  color: #1f2937;
   margin-left: 4px;
   flex: none;
+  font-size: 14px;
 }
 .cascade-filter__measure {
   position: absolute;

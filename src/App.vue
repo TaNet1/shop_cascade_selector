@@ -16,13 +16,13 @@ const categories = ref([]);
         v-model="venues"
         :data="venueTree"
         :grid-columns="2"
-        placeholder="Select venue / floor"
+        placeholder="全部楼层"
       />
       <CascadeFilter
         v-model="categories"
         :data="shopCategories"
         :prefix-chip-with-parent="false"
-        placeholder="Select category"
+        placeholder="全部店铺"
       />
     </div>
     <pre class="state">venues     = {{ JSON.stringify(venues) }}
